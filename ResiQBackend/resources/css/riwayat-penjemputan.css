@@ -1,0 +1,25 @@
+.flash-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.flash-alert .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.flash-alert-success {
+    background-color: #dcfce7;
+    border: 1px solid #16a34a;
+    color: #166534;
+}
+
+.flash-alert-error {
+    background-color: #fee2e2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+}

@@ -1,0 +1,436 @@
+/* CSS untuk Modal Verifikasi Permintaan Masuk */
+
+.verification-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s, visibility 0.35s;
+}
+
+.verification-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.verification-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    background: #f1f5f9; /* Light grey backdrop inside modal */
+    border-radius: 20px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.verification-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Modal Header */
+.verification-modal .modal-header {
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+
+.verification-modal .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.verification-modal .modal-close {
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.verification-modal .modal-close:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+/* Modal Body */
+.verification-modal .modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+}
+
+/* White card blocks */
+.modal-block-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.modal-block-card:last-child {
+    margin-bottom: 0;
+}
+
+.block-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+}
+
+/* Left Column Styling */
+.user-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.user-info-card img.user-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    background-color: #e2e8f0;
+}
+
+.user-meta-details .user-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.user-meta-details .user-history-count {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.user-meta-details .user-address {
+    font-size: 13px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.user-meta-details .user-submit-time {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* Detail Item Penjemputan Card */
+.waste-images-grid {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.waste-image-box {
+    position: relative;
+    flex: 1;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.waste-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.waste-image-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.weight-confidence-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 14px;
+}
+
+.weight-display-group .weight-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.weight-display-group .weight-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: #22c55e;
+    margin-top: 4px;
+}
+
+.confidence-display-group {
+    text-align: right;
+}
+
+.confidence-display-group .confidence-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.confidence-display-group .confidence-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+/* Checklist Verifikasi Card */
+.checklist-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.checklist-item:hover {
+    background: #f1f5f9;
+}
+
+.checklist-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #22c55e;
+    cursor: pointer;
+}
+
+.checklist-item span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+}
+
+/* Right Column Styling */
+.form-input-group {
+    margin-bottom: 16px;
+}
+
+.form-input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.form-input-group input[type="date"],
+.form-input-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    color: #334155;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input-group input[type="date"]:focus,
+.form-input-group select:focus {
+    border-color: #22c55e;
+}
+
+/* Petugas Tersedia List */
+.available-petugas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.petugas-select-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.petugas-select-card:hover {
+    border-color: #cbd5e1;
+}
+
+.petugas-select-card input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0284c7;
+    margin: 0;
+    cursor: pointer;
+}
+
+.petugas-select-card.selected {
+    border-color: #0284c7;
+    background: #f0f9ff;
+}
+
+.petugas-card-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.petugas-card-left .petugas-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.petugas-card-right {
+    text-align: right;
+}
+
+.petugas-card-right .task-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+.petugas-card-right .task-load {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Admin Note */
+.admin-note-textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    color: #334155;
+    outline: none;
+    resize: none;
+    transition: border-color 0.2s;
+}
+
+.admin-note-textarea:focus {
+    border-color: #22c55e;
+}
+
+/* Modal Footer */
+.verification-modal .modal-footer {
+    background: #f8fafc;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1.5px solid #e2e8f0;
+}
+
+.btn-reject-action {
+    background: #ffffff;
+    color: #ef4444;
+    border: 1.5px solid #ef4444;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-reject-action:hover {
+    background: #fef2f2;
+}
+
+.btn-verify-action {
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-verify-action:hover {
+    background: #16a34a;
+}
+
+@media (max-width: 768px) {
+    .verification-modal .modal-body {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import 'swiper/css';
+@import 'swiper/css/effect-coverflow';
+@import './landing.css';
+@import './login.css';
+@import './dashboard.css';
+@import './petugas.css';
+@import './permintaan-masuk.css';
+@import './waste-categories.css';
+@import './riwayat-penjemputan.css';
+
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
