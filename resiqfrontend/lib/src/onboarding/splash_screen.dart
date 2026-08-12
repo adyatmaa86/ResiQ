@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import '../config/config.dart';
+import '../landing/landing.dart';
+import '../petugas/landing_petugas.dart';
+import '../auth/login_screen.dart';
 import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -56,10 +62,52 @@ class _SplashScreenState extends State<SplashScreen>
     await Future.delayed(const Duration(milliseconds: 600));
     if (!mounted) return;
 
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('auth_token');
+    final userId = prefs.getInt('user_id');
+    final peran = prefs.getString('user_peran');
+
+    if (token == null || userId == null) {
+      _navigateTo(const OnboardingScreen());
+      return;
+    }
+
+    var sessionValid = true;
+    try {
+      final response = await http.get(
+        Uri.parse('${ApiConfig.baseUrl}${ApiConfig.userProfile}'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      ).timeout(const Duration(seconds: 5));
+
+      if (response.statusCode == 401) {
+        await prefs.clear();
+        sessionValid = false;
+      }
+    } catch (_) {
+      sessionValid = true;
+    }
+
+    if (!mounted) return;
+
+    if (sessionValid) {
+      _navigateTo(
+        peran == 'petugas'
+            ? LandingPetugasScreen(token: token, userId: userId)
+            : LandingScreen(token: token, userId: userId),
+      );
+    } else {
+      _navigateTo(const LoginScreen());
+    }
+  }
+
+  void _navigateTo(Widget screen) {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            const OnboardingScreen(),
+        pageBuilder: (context, animation, secondaryAnimation) => screen,
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(opacity: animation, child: child);
         },

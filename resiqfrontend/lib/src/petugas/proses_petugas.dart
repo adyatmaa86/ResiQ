@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 import 'kamera_bukti.dart';
 
 class ProsesPetugasScreen extends StatefulWidget {
@@ -129,6 +130,7 @@ class _ProsesPetugasScreenState extends State<ProsesPetugasScreen> {
           });
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {
       setState(() => _isLoading = false);
     }
@@ -185,6 +187,7 @@ class _ProsesPetugasScreenState extends State<ProsesPetugasScreen> {
         );
         Navigator.pop(context);
       } else {
+        if (await handleUnauthorized(response.statusCode)) return;
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Gagal menyelesaikan penjemputan.'), backgroundColor: Colors.red),
@@ -237,6 +240,7 @@ class _ProsesPetugasScreenState extends State<ProsesPetugasScreen> {
         );
         Navigator.pop(context);
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {}
     if (mounted) setState(() => _isSaving = false);
   }

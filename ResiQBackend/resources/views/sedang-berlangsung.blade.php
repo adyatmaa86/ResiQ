@@ -104,11 +104,9 @@
                 </div>
             </article>
         @empty
-            <div class="subpage-card">
-                <div style="text-align: center; color: #888; padding: 20px;">
-                    Tidak ada penjemputan yang sedang berlangsung.
-                </div>
-            </div>
+            <article class="subpage-card">
+                @include('partials.empty-state', ['message' => 'Tidak ada penjemputan yang sedang berlangsung.'])
+            </article>
         @endforelse
     </main>
 

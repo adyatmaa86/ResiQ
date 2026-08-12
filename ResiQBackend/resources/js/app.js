@@ -6,4 +6,5 @@ import './waste-categories';
 import './riwayat-penjemputan';
 import './rewards';
 import './landing';
+import './image-protect';
 

@@ -116,8 +116,8 @@
                 </div>
             </article>
         @empty
-            <article class="subpage-card" style="text-align: center; color: #888; padding: 40px; background: white; border-radius: 16px; border: 1px solid #e2e8f0;">
-                Tidak ada riwayat penjemputan yang sesuai filter.
+            <article class="subpage-card" style="background: white; border-radius: 16px; border: 1px solid #e2e8f0;">
+                @include('partials.empty-state', ['message' => 'Tidak ada riwayat penjemputan yang sesuai filter.'])
             </article>
         @endforelse
     </main>

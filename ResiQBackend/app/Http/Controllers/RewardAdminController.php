@@ -86,6 +86,9 @@ class RewardAdminController extends Controller
                 Storage::disk('public')->delete($reward->foto);
             }
             $validated['foto'] = $request->file('foto')->store('rewards', 'public');
+        } elseif ($request->boolean('hapus_foto') && $reward->foto) {
+            Storage::disk('public')->delete($reward->foto);
+            $validated['foto'] = null;
         } else {
             unset($validated['foto']);
         }

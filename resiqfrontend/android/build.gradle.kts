@@ -20,6 +20,10 @@ subprojects {
         val androidComponents = project.extensions.findByName("androidComponents") as? com.android.build.api.variant.LibraryAndroidComponentsExtension
         androidComponents?.finalizeDsl { extension ->
             extension.compileSdk = 36
+
+            // Override plugin-declared compileOptions (e.g. Java 8 from third-party plugins)
+            extension.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+            extension.compileOptions.targetCompatibility = JavaVersion.VERSION_17
         }
     }
 

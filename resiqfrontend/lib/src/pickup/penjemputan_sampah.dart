@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 import 'konfirmasi_penjemputan.dart';
 
 class WasteItem {
@@ -177,6 +178,7 @@ class _PenjemputanSampahScreenState extends State<PenjemputanSampahScreen> {
           return;
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
       _useFallbackItems();
     } catch (_) {
       _useFallbackItems();

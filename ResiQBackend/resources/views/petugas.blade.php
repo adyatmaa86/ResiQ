@@ -127,7 +127,9 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" style="text-align: center; padding: 2rem; color: #888;">Belum ada data petugas.</td>
+                            <td colspan="7" style="text-align: center; padding: 2rem; color: #888;">
+                                @include('partials.empty-state', ['message' => 'Belum ada data petugas.'])
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>

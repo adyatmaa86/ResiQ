@@ -118,9 +118,7 @@
             </article>
         @empty
             <article class="subpage-card">
-                <div style="text-align: center; color: #888; padding: 20px;">
-                    Belum ada sampah yang tercatat.
-                </div>
+                @include('partials.empty-state', ['message' => 'Belum ada sampah yang tercatat.'])
             </article>
         @endforelse
     </main>

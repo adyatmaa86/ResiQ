@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../config/config.dart';
+import '../config/session.dart';
 
 class ScanHistoryItem {
   final int id;
@@ -153,6 +154,7 @@ class _RiwayatPemindaianScreenState extends State<RiwayatPemindaianScreen> {
           });
         }
       } else {
+        if (await handleUnauthorized(response.statusCode)) return;
         setState(() {
           _error = 'Server error: ${response.statusCode}';
           _isLoading = false;
@@ -197,6 +199,8 @@ class _RiwayatPemindaianScreenState extends State<RiwayatPemindaianScreen> {
           ),
         );
       } else {
+        if (await handleUnauthorized(response.statusCode)) return;
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Gagal menghapus riwayat scan.'),

@@ -17,6 +17,8 @@ const photoPreviewImg = document.getElementById('photoPreviewImg');
 const photoPlaceholderText = document.getElementById('photoPlaceholderText');
 const photoFileInput = document.getElementById('photoFileInput');
 const photoFormGroup = document.getElementById('photoFormGroup');
+const photoRemoveBtn = document.getElementById('photoRemoveBtn');
+const hapusFotoInput = document.getElementById('hapusFotoInput');
 
 function showModal() {
     modal.classList.add('show', 'active');
@@ -27,6 +29,8 @@ function resetForm() {
     photoPreviewImg.src = '';
     photoPreviewImg.style.display = 'none';
     photoPlaceholderText.style.display = 'block';
+    if (photoRemoveBtn) photoRemoveBtn.style.display = 'none';
+    if (hapusFotoInput) hapusFotoInput.value = '0';
 }
 
 function toggleInputsReadOnly(isReadOnly) {
@@ -47,6 +51,7 @@ function fillCategoryData(data) {
         photoPreviewImg.src = data.foto_url;
         photoPreviewImg.style.display = 'block';
         photoPlaceholderText.style.display = 'none';
+        if (photoRemoveBtn) photoRemoveBtn.style.display = 'inline-flex';
     }
 }
 
@@ -124,6 +129,8 @@ function closeModal() {
 
 function previewImage() {
     if (photoFileInput && photoFileInput.files && photoFileInput.files[0]) {
+        if (hapusFotoInput) hapusFotoInput.value = '0';
+        if (photoRemoveBtn) photoRemoveBtn.style.display = 'none';
         const reader = new FileReader();
         reader.onload = function (e) {
             photoPreviewImg.src = e.target.result;
@@ -197,5 +204,16 @@ modal.addEventListener('click', (e) => {
 
 if (photoFileInput) {
     photoFileInput.addEventListener('change', previewImage);
+}
+
+if (photoRemoveBtn) {
+    photoRemoveBtn.addEventListener('click', () => {
+        if (hapusFotoInput) hapusFotoInput.value = '1';
+        photoPreviewImg.src = '';
+        photoPreviewImg.style.display = 'none';
+        photoPlaceholderText.style.display = 'block';
+        photoFileInput.value = '';
+        photoRemoveBtn.style.display = 'none';
+    });
 }
 })();

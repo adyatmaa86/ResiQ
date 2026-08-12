@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../config/config.dart';
+import '../config/session.dart';
 import '../landing/landing.dart';
 import '../petugas/landing_petugas.dart';
 import 'penjemputan_sampah.dart';
@@ -233,6 +234,7 @@ class _TrackingPenjemputanScreenState extends State<TrackingPenjemputanScreen>
           }
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {}
   }
 
@@ -447,6 +449,8 @@ class _TrackingPenjemputanScreenState extends State<TrackingPenjemputanScreen>
             ),
           );
         } else {
+          if (await handleUnauthorized(response.statusCode)) return;
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Gagal membatalkan. Coba lagi.'),

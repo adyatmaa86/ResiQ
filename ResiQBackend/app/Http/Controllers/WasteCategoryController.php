@@ -79,6 +79,9 @@ class WasteCategoryController extends Controller
                 Storage::disk('public')->delete($wasteCategory->foto);
             }
             $validated['foto'] = $request->file('foto')->store('waste-categories', 'public');
+        } elseif ($request->boolean('hapus_foto') && $wasteCategory->foto) {
+            Storage::disk('public')->delete($wasteCategory->foto);
+            $validated['foto'] = null;
         } else {
             unset($validated['foto']);
         }

@@ -19,6 +19,8 @@ import Swal from 'sweetalert2';
     const photoPlaceholderText = document.getElementById('rewardPhotoPlaceholderText');
     const photoFileInput = document.getElementById('rewardPhotoFileInput');
     const photoFormGroup = document.getElementById('rewardPhotoFormGroup');
+    const photoRemoveBtn = document.getElementById('rewardPhotoRemoveBtn');
+    const hapusFotoInput = document.getElementById('rewardHapusFotoInput');
 
     function showModal() {
         modal.classList.add('show', 'active');
@@ -29,6 +31,8 @@ import Swal from 'sweetalert2';
         photoPreviewImg.src = '';
         photoPreviewImg.style.display = 'none';
         photoPlaceholderText.style.display = 'block';
+        if (photoRemoveBtn) photoRemoveBtn.style.display = 'none';
+        if (hapusFotoInput) hapusFotoInput.value = '0';
     }
 
     function toggleReadOnly(isReadOnly) {
@@ -53,6 +57,7 @@ import Swal from 'sweetalert2';
             photoPreviewImg.src = data.foto_url;
             photoPreviewImg.style.display = 'block';
             photoPlaceholderText.style.display = 'none';
+            if (photoRemoveBtn) photoRemoveBtn.style.display = 'inline-flex';
         }
     }
 
@@ -184,6 +189,8 @@ import Swal from 'sweetalert2';
     if (photoFileInput) {
         photoFileInput.addEventListener('change', () => {
             if (photoFileInput.files && photoFileInput.files[0]) {
+                if (hapusFotoInput) hapusFotoInput.value = '0';
+                if (photoRemoveBtn) photoRemoveBtn.style.display = 'none';
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     photoPreviewImg.src = e.target.result;
@@ -192,6 +199,17 @@ import Swal from 'sweetalert2';
                 };
                 reader.readAsDataURL(photoFileInput.files[0]);
             }
+        });
+    }
+
+    if (photoRemoveBtn) {
+        photoRemoveBtn.addEventListener('click', () => {
+            if (hapusFotoInput) hapusFotoInput.value = '1';
+            photoPreviewImg.src = '';
+            photoPreviewImg.style.display = 'none';
+            photoPlaceholderText.style.display = 'block';
+            photoFileInput.value = '';
+            photoRemoveBtn.style.display = 'none';
         });
     }
 })();

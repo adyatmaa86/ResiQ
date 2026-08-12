@@ -8,6 +8,7 @@
 @import './permintaan-masuk.css';
 @import './waste-categories.css';
 @import './riwayat-penjemputan.css';
+@import './image-protect.css';
 
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

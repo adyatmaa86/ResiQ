@@ -79,9 +79,7 @@
             </article>
         @empty
             <article class="subpage-card">
-                <div style="text-align: center; color: #888; padding: 20px;">
-                    Belum ada penjemputan yang selesai hari ini.
-                </div>
+                @include('partials.empty-state', ['message' => 'Belum ada penjemputan yang selesai hari ini.'])
             </article>
         @endforelse
     </main>

@@ -111,13 +111,14 @@ class _FormulirScreenState extends State<FormulirScreen> {
                 backgroundColor: Colors.green,
               ),
             );
-            Navigator.of(context).pushReplacement(
+            Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(
                 builder: (context) => LandingScreen(
                   token: loginData['token'],
                   userId: loginData['user']['id'],
                 ),
               ),
+              (route) => false,
             );
           }
           return;
@@ -130,8 +131,9 @@ class _FormulirScreenState extends State<FormulirScreen> {
               backgroundColor: Colors.green,
             ),
           );
-          Navigator.of(context).pushReplacement(
+          Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(builder: (context) => const LoginScreen()),
+            (route) => false,
           );
         }
         return;
@@ -190,13 +192,14 @@ class _FormulirScreenState extends State<FormulirScreen> {
                   backgroundColor: Colors.green,
                 ),
               );
-              Navigator.of(context).pushReplacement(
+              Navigator.of(context).pushAndRemoveUntil(
                 MaterialPageRoute(
                   builder: (context) => LandingScreen(
                     token: loginData['token'],
                     userId: loginData['user']['id'],
                   ),
                 ),
+                (route) => false,
               );
             }
             return;
@@ -209,8 +212,9 @@ class _FormulirScreenState extends State<FormulirScreen> {
                 backgroundColor: Colors.green,
               ),
             );
-            Navigator.of(context).pushReplacement(
+            Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(builder: (context) => const LoginScreen()),
+              (route) => false,
             );
           }
           return;

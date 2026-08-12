@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 
 class ProgramLoyalitasScreen extends StatefulWidget {
   const ProgramLoyalitasScreen({super.key});
@@ -58,6 +59,7 @@ class _ProgramLoyalitasScreenState extends State<ProgramLoyalitasScreen> {
           return;
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {}
 
     if (mounted) {
@@ -123,6 +125,7 @@ class _ProgramLoyalitasScreenState extends State<ProgramLoyalitasScreen> {
           );
         }
       } else {
+        if (await handleUnauthorized(response.statusCode)) return;
         final errorMsg = data['message'] ?? 'Gagal menukarkan poin. Coba lagi.';
         if (mounted) {
           _showCustomAlert(

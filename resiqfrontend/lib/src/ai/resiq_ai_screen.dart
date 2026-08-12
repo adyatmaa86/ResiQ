@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 
 /// RESIQ AI Chat Screen
 /// Memanggil backend Laravel → backend yang memanggil Gemini API
@@ -100,6 +101,7 @@ class _ResiqAiScreenState extends State<ResiqAiScreen>
           _isLoading = false;
         });
       } else {
+        if (await handleUnauthorized(response.statusCode)) return;
         final body = jsonDecode(response.body) as Map<String, dynamic>;
         final errMsg = body['error'] as String? ?? 'Terjadi kesalahan pada server.';
         setState(() {

@@ -69,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           );
           final isPetugas = data['user']['peran'] == 'petugas';
-          Navigator.of(context).pushReplacement(
+          Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
               builder: (context) => isPetugas
                   ? LandingPetugasScreen(
@@ -81,6 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       userId: data['user']['id'],
                     ),
             ),
+            (route) => false,
           );
         }
       } else {
@@ -126,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             );
             final isPetugas = data['user']['peran'] == 'petugas';
-            Navigator.of(context).pushReplacement(
+            Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(
                 builder: (context) => isPetugas
                     ? LandingPetugasScreen(
@@ -138,6 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         userId: data['user']['id'],
                       ),
               ),
+              (route) => false,
             );
           }
           return;

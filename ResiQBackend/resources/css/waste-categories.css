@@ -135,6 +135,25 @@
     background-color: #fef2f2;
 }
 
+.btn-add-reward {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2e7d32;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-add-reward:hover {
+    background: #1b5e20;
+}
+
 /* Modal UI Styles */
 .modal-overlay {
     position: fixed;
@@ -271,6 +290,33 @@
     grid-template-columns: 1fr 1.5fr;
     gap: 16px;
     align-items: center;
+}
+
+.photo-preview-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-remove-photo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid #fca5a5;
+    background: #ffffff;
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.btn-remove-photo:hover {
+    background: #fef2f2;
+    border-color: #ef4444;
 }
 
 .photo-preview-box {

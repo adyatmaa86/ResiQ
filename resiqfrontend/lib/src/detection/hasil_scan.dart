@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 import 'kategori_helper.dart';
 import 'scanner_page.dart';
 
@@ -47,7 +48,10 @@ class _HasilScanScreenState extends State<HasilScanScreen> {
         )
         .timeout(const Duration(seconds: 10));
 
-    if (response.statusCode != 200) return null;
+    if (response.statusCode != 200) {
+      if (await handleUnauthorized(response.statusCode)) return null;
+      return null;
+    }
 
     final data = jsonDecode(response.body);
     final raws = data['categories'] ?? data['waste_categories'] ?? data['data'];
@@ -123,6 +127,7 @@ class _HasilScanScreenState extends State<HasilScanScreen> {
           'Scan berhasil disimpan! Poin diberikan setelah penjemputan selesai.',
         );
       } else {
+        if (await handleUnauthorized(streamedResponse.statusCode)) return;
         _showMessage(data['message'] ?? 'Gagal menyimpan.', isError: true);
       }
     } catch (e) {

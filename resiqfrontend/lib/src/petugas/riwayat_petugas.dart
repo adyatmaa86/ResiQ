@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../config/config.dart';
+import '../config/session.dart';
 import 'landing_petugas.dart';
 import 'tugas_petugas.dart';
 
@@ -122,6 +123,7 @@ class _RiwayatPetugasScreenState extends State<RiwayatPetugasScreen> {
           });
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {
       setState(() => _isLoading = false);
     }
@@ -567,7 +569,7 @@ class _RiwayatPetugasScreenState extends State<RiwayatPetugasScreen> {
           unselectedLabelStyle: const TextStyle(fontSize: 10),
           onTap: (index) {
             if (index == 0) {
-              Navigator.pushReplacement(
+              Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
                   builder: (context) => LandingPetugasScreen(
@@ -575,9 +577,10 @@ class _RiwayatPetugasScreenState extends State<RiwayatPetugasScreen> {
                     userId: widget.userId,
                   ),
                 ),
+                (route) => false,
               );
             } else if (index == 1) {
-              Navigator.pushReplacement(
+              Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
                   builder: (context) => TugasPetugasScreen(
@@ -585,6 +588,7 @@ class _RiwayatPetugasScreenState extends State<RiwayatPetugasScreen> {
                     userId: widget.userId,
                   ),
                 ),
+                (route) => false,
               );
             }
           },

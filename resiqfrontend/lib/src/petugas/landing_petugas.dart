@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 import '../auth/login_screen.dart';
 import 'tugas_petugas.dart';
 import 'riwayat_petugas.dart';
@@ -127,6 +128,7 @@ class _LandingPetugasScreenState extends State<LandingPetugasScreen> {
           });
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {}
   }
 
@@ -134,8 +136,9 @@ class _LandingPetugasScreenState extends State<LandingPetugasScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
     if (mounted) {
-      Navigator.of(context).pushReplacement(
+      Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (context) => const LoginScreen()),
+        (route) => false,
       );
     }
   }
@@ -163,6 +166,7 @@ class _LandingPetugasScreenState extends State<LandingPetugasScreen> {
           ),
         ).then((_) => _fetchData());
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {}
   }
 
@@ -210,8 +214,8 @@ class _LandingPetugasScreenState extends State<LandingPetugasScreen> {
                   Row(
                     children: [
                       Image.asset(
-                        'assets/images/resiq-logo.png',
-                        height: 28,
+                        'assets/images/splashlogo2.png',
+                        height: 60,
                         errorBuilder: (_, __, ___) => const Text(
                           'RESIQ',
                           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF2E7D32)),

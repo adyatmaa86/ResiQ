@@ -110,10 +110,9 @@
                 </div>
             </article>
         @empty
-            <div style="text-align: center; padding: 40px; color: #64748b;">
-                <span class="material-symbols-outlined" style="font-size: 48px; margin-bottom: 12px;">inbox</span>
-                <p>Tidak ada permintaan penjemputan sampah.</p>
-            </div>
+            <article class="subpage-card">
+                @include('partials.empty-state', ['message' => 'Tidak ada permintaan penjemputan sampah.'])
+            </article>
         @endforelse
     </main>
 

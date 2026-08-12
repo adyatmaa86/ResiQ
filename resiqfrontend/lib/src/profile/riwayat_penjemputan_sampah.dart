@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 
 class RiwayatPenjemputanSampahScreen extends StatefulWidget {
   const RiwayatPenjemputanSampahScreen({super.key});
@@ -66,6 +67,7 @@ class _RiwayatPenjemputanSampahScreenState
           return;
         }
       }
+      if (await handleUnauthorized(response.statusCode)) return;
     } catch (_) {}
 
     if (mounted) {

@@ -103,7 +103,9 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="text-align: center; color: #888; padding: 40px;">Belum ada hadiah terdaftar.</td>
+                        <td colspan="6" style="text-align: center; color: #888; padding: 40px;">
+                            @include('partials.empty-state', ['message' => 'Belum ada hadiah terdaftar.'])
+                        </td>
                     </tr>
                 @endforelse
             </tbody>
@@ -175,9 +177,15 @@
                     <div class="form-group" id="rewardPhotoFormGroup">
                         <label class="form-label">Foto Hadiah</label>
                         <div class="photo-upload-container">
-                            <div class="photo-preview-box">
-                                <img id="rewardPhotoPreviewImg" src="" alt="Preview" style="display: none;">
-                                <div id="rewardPhotoPlaceholderText" class="photo-placeholder-text">Belum ada foto</div>
+                            <div class="photo-preview-column">
+                                <div class="photo-preview-box">
+                                    <img id="rewardPhotoPreviewImg" src="" alt="Preview" style="display: none;">
+                                    <div id="rewardPhotoPlaceholderText" class="photo-placeholder-text">Belum ada foto</div>
+                                </div>
+                                <button type="button" class="btn-remove-photo" id="rewardPhotoRemoveBtn" style="display: none;">
+                                    <span class="material-symbols-outlined">delete</span>
+                                    Hapus Gambar
+                                </button>
                             </div>
                             <div class="photo-dropzone" id="rewardPhotoDropzone">
                                 <input type="file" name="foto" id="rewardPhotoFileInput" accept="image/*" style="display: none;">
@@ -185,6 +193,7 @@
                                 <div style="font-weight: 500; font-size: 13px; margin-top: 8px;">Upload gambar</div>
                                 <div style="font-size: 10px; color: #94a3b8; margin-top: 4px;">JPG, PNG (Maks. 3MB)</div>
                             </div>
+                            <input type="hidden" name="hapus_foto" id="rewardHapusFotoInput" value="0">
                         </div>
                     </div>
                 </div>

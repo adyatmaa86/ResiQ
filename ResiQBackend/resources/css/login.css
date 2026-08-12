@@ -168,7 +168,7 @@
 /* --- Login Responsive --- */
 @media (max-width: 480px) {
     .login-body {
-        align-items: flex-start;
+        align-items: center;
         padding: 20px 16px;
     }
 

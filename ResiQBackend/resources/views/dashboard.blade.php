@@ -72,8 +72,8 @@
                             <a href="{{ route('permintaan.masuk') }}" class="btn-aksi" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Aksi</a>
                         </div>
                     @empty
-                        <div class="request-item" style="justify-content: center; color: #888;">
-                            Tidak ada permintaan masuk.
+                        <div class="request-item" style="justify-content: center;">
+                            @include('partials.empty-state', ['message' => 'Tidak ada permintaan masuk.', 'small' => true])
                         </div>
                     @endforelse
                 </div>
@@ -118,7 +118,7 @@
                 <div class="panel-header">
                     <h2 class="panel-title">Kelola Sistem</h2>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 8px 0;">
+                <div class="system-manage-grid">
                     <a href="{{ route('waste-categories.index') }}" class="metric-card card-green" style="text-decoration: none; margin: 0; padding: 16px; border: 1.5px solid #2e7d32;">
                         <div class="metric-info">
                             <div class="metric-title" style="color: #2e7d32; font-weight: 700; font-size: 14px;">Tambah Barang</div>
@@ -205,9 +205,7 @@
                             <span class="petugas-name">{{ $petugas->nama }}</span>
                         </div>
                     @empty
-                        <div class="petugas-item">
-                            <span class="petugas-name" style="color: #888;">Belum ada petugas.</span>
-                        </div>
+                        @include('partials.empty-state', ['message' => 'Belum ada petugas.', 'small' => true])
                     @endforelse
                 </div>
             </section>
@@ -265,9 +263,7 @@
                             </div>
                         </div>
                     @empty
-                        <div style="text-align: center; color: #888; padding: 20px;">
-                            Tidak ada aktivitas penjemputan saat ini.
-                        </div>
+                        @include('partials.empty-state', ['message' => 'Tidak ada aktivitas penjemputan saat ini.', 'small' => true])
                     @endforelse
                 </div>
             </section>

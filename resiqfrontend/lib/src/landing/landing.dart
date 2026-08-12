@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/config.dart';
+import '../config/session.dart';
 import '../auth/login_screen.dart';
 import '../detection/menu_deteksi.dart';
 import '../pickup/alamat_penjemputan.dart';
@@ -78,6 +79,7 @@ class _LandingScreenState extends State<LandingScreen> {
           await prefs.setInt('user_saldo_poin', _saldoPoin);
         }
       }
+      if (await handleUnauthorized(profileRes.statusCode)) return;
     } catch (_) {}
 
     try {
@@ -104,6 +106,7 @@ class _LandingScreenState extends State<LandingScreen> {
           });
         }
       }
+      if (await handleUnauthorized(pickupRes.statusCode)) return;
     } catch (_) {}
 
     try {
@@ -123,6 +126,7 @@ class _LandingScreenState extends State<LandingScreen> {
           });
         }
       }
+      if (await handleUnauthorized(eduRes.statusCode)) return;
     } catch (_) {}
   }
 
@@ -144,10 +148,11 @@ class _LandingScreenState extends State<LandingScreen> {
     await prefs.clear();
 
     if (mounted) {
-      Navigator.of(context).pushReplacement(
+      Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (context) => const LoginScreen(),
         ),
+        (route) => false,
       );
     }
   }
@@ -420,10 +425,9 @@ class _LandingScreenState extends State<LandingScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+                image: const DecorationImage(
+                  image: AssetImage('assets/images/background-kotak.jpeg'),
+                  fit: BoxFit.cover,
                 ),
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: [
@@ -563,7 +567,7 @@ class _LandingScreenState extends State<LandingScreen> {
                     );
                   },
                 ),
-                _buildAksiCard('Permainan', 'assets/images/permainan.png'),
+                _buildAksiCard('Permainan', 'assets/images/permainan.png', isComingSoon: true),
                 _buildAksiCard(
                   'Program\nLoyalitas',
                   'assets/images/program-loyalitas.png',
@@ -576,7 +580,7 @@ class _LandingScreenState extends State<LandingScreen> {
                     );
                   },
                 ),
-                _buildAksiCard('Prediksi\nSampah', 'assets/images/prediksi-sampah.png'),
+                _buildAksiCard('Prediksi\nSampah', 'assets/images/prediksi-sampah.png', isComingSoon: true),
               ],
             ),
           ),
@@ -870,11 +874,11 @@ class _LandingScreenState extends State<LandingScreen> {
     );
   }
 
-  Widget _buildAksiCard(String label, String imageAsset, {VoidCallback? onTap}) {
+  Widget _buildAksiCard(String label, String imageAsset, {VoidCallback? onTap, bool isComingSoon = false}) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: isComingSoon ? null : onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -886,31 +890,59 @@ class _LandingScreenState extends State<LandingScreen> {
             ),
           ],
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Stack(
+          alignment: Alignment.center,
           children: [
-            Image.asset(
-              imageAsset,
-              width: 32,
-              height: 32,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) => const Icon(
-                Icons.widgets_outlined,
-                size: 32,
-                color: Color(0xFF1B4D2E),
+            Opacity(
+              opacity: isComingSoon ? 0.55 : 1,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    imageAsset,
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.widgets_outlined,
+                      size: 32,
+                      color: Color(0xFF1B4D2E),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                      height: 1.15,
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-                height: 1.15,
+            if (isComingSoon)
+              Transform.rotate(
+                angle: -0.35,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE05600),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Text(
+                    'COMING SOON',
+                    style: TextStyle(
+                      fontSize: 6.5,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      letterSpacing: 0.4,
+                    ),
+                  ),
+                ),
               ),
-            ),
           ],
         ),
       ),
